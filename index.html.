@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القرآن الكريم - استمع</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#0d1714;
+  color:#fff;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.card{
+  width:100%;
+  max-width:480px;
+  background:#17251f;
+  border:1px solid #355342;
+  border-radius:22px;
+  padding:28px 22px;
+  text-align:center;
+}
+.logo{font-size:42px}
+h1{color:#d8c58b;margin-bottom:8px}
+p{color:#c4d0c8;line-height:1.9}
+audio{width:100%;margin:25px 0}
+.info{
+  background:#21372b;
+  border-radius:12px;
+  padding:12px;
+  margin-top:12px;
+}
+#message{color:#f2c879}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">📖</div>
+  <h1>القرآن الكريم</h1>
+  <p>استمع إلى تلاوة القرآن الكريم</p>
+
+  <div class="info" id="title">جاري تحميل التلاوة...</div>
+  <div class="info" id="reader"></div>
+
+  <audio id="player" controls preload="none"></audio>
+
+  <p id="message">نسأل الله أن ينفعنا بالقرآن الكريم</p>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const audio = params.get("audio");
+const title = params.get("title") || "تلاوة قرآنية";
+const reader = params.get("reader") || "";
+
+document.getElementById("title").textContent = title;
+document.getElementById("reader").textContent =
+  reader ? "القارئ: " + reader : "";
+
+const player = document.getElementById("player");
+const message = document.getElementById("message");
+
+if (audio) {
+  try {
+    const url = new URL(audio);
+    const host = url.hostname.toLowerCase();
+
+    const trusted =
+      url.protocol === "https:" &&
+      (host === "mp3quran.net" ||
+       host.endsWith(".mp3quran.net") ||
+       host === "mp3quran.com" ||
+       host.endsWith(".mp3quran.com"));
+
+    if (trusted) {
+      player.src = url.href;
+      message.textContent = "اضغط تشغيل للاستماع";
+    } else {
+      message.textContent = "مصدر الصوت غير مقبول";
+    }
+  } catch (e) {
+    message.textContent = "رابط الصوت غير صالح";
+  }
+} else {
+  message.textContent = "لم يتم تحديد ملف صوتي";
+}
+</script>
+</body>
+</html>
